@@ -23,7 +23,7 @@ SSS/
   results/example_scale1/ # shipped scale-1 demo bundle (weights + eval + GIF)
 ```
 
-Training logs / checkpoints go under `results/`. Inference CSVs go under `output/` (unless you point them at the example folder).
+Training logs / checkpoints go under `results/`. Inference CSVs go under `output/`.
 
 ## 🎬 Demo (scale-1 example)
 
@@ -124,7 +124,7 @@ python run_train.py --seed 22 --uavs 5 --tasks 50 --scale 1 --episodes 3000 --re
 
 Useful flags: `--device cuda|cpu`, `--num_envs 3`, `--mc` / `--ml` (edge caps).
 
-Resume (`--resume_runid N`) continues `results/SSS/run{N}/` and needs a complete `weights/` folder: `dlbe.pth`, `actor.pth`, `critic.pth` (with PopArt), and `training_state.pkl` (with optimizer states). Missing any of these fails loudly. Keep the same `--seed` / `--uavs` / `--tasks` / `--scale` as the original run.
+Resume (`--resume_runid N`) continues `results/SSS/run{N}/` and needs a complete `weights/` folder: `dlbe.pth`, `actor.pth`, `critic.pth`, and `training_state.pkl`. Missing any of these fails loudly. Keep the same `--seed` / `--uavs` / `--tasks` / `--scale` as the original run.
 
 Each run writes to:
 
