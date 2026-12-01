@@ -1,0 +1,104 @@
+env:
+  name: SSS                         # experiment id; results saved under log.base_dir/name
+  task_generation_horizon: 200      # task spawn time range: U{0, ..., horizon}
+  max_episode_steps: 500            # maximum environment steps per episode
+
+world:
+  dim_pos: 2                        # spatial dimension (x, y)
+  scale_1:                          # 5 UAVs, 50 tasks
+    x_min: -35.0
+    x_max: 35.0
+    y_min: -35.0
+    y_max: 35.0
+  scale_2:                          # 10 UAVs, 100 tasks
+    x_min: -50.0
+    x_max: 50.0
+    y_min: -50.0
+    y_max: 50.0
+  scale_3:                          # 20 UAVs, 200 tasks
+    x_min: -70.0
+    x_max: 70.0
+    y_min: -70.0
+    y_max: 70.0
+  scale_4:                          # 50 UAVs, 500 tasks
+    x_min: -110.0
+    x_max: 110.0
+    y_min: -110.0
+    y_max: 110.0
+  scale_5:                          # 100 UAVs, 1000 tasks
+    x_min: -160.0
+    x_max: 160.0
+    y_min: -160.0
+    y_max: 160.0
+  scale_6:                          # 200 UAVs, 2000 tasks
+    x_min: -195.0
+    x_max: 195.0
+    y_min: -195.0
+    y_max: 195.0
+
+uav:
+  max_energy: 500.0                 # maximum energy capacity
+  energy_threshold: 50.0            # charging trigger threshold
+  charging_rate: 50.0               # energy recovered per charging step
+  capability_min: 0.4               # lower bound of 4-D capability vector
+  capability_max: 1.0               # upper bound of 4-D capability vector
+  perception_radius: 20.0           # perception range
+  speed: 3.0                        # cruise speed (displacement per environment step)
+  alpha_energy_per_dist: 1.0        # energy consumption coefficient per unit distance
+  beta_energy_per_task: 3.0         # energy consumption coefficient per unit task demand
+
+task:
+  urgency_min: 0.2                  # lower bound of task urgency
+  urgency_max: 0.8                  # upper bound of task urgency
+  validity_min: 15                  # minimum task lifetime (steps)
+  validity_max: 35                  # maximum task lifetime (steps)
+  requirement_min: 0.3              # lower bound of 4-D requirement vector
+  requirement_max: 1.0              # upper bound of 4-D requirement vector
+
+constraints:
+  theta_c: [0.5, 0.5, 0.5, 0.5]     # per-dimension capability–requirement matching threshold
+
+rewards:
+  r_completion: 5.0                 # reward for task completion
+  r_timeliness: 2.0                 # reward weight for timely completion
+
+observation:
+  uav_feat_dim: 7                   # local UAV features: pos(2) + energy_norm(1) + cap(4)
+  uav_state_dim: 10                 # UAV state: features(7) + idle/busy/charging
+  task_feat_dim: 8                  # local task features: rel_pos(2) + urgency(1) + rem_val(1) + req(4)
+  task_state_dim: 12                # task state: features(8) + pending/assigned/completed/expired
+  max_visible_tasks: 20             # maximum locally visible tasks; action_dim = max_visible_tasks + 1
+
+train:
+  hidden_dim_actor: 128             # actor hidden dimension
+  hidden_dim_critic: 512            # critic hidden dimension
+  hidden_dim_dlbe: 128              # DLBE hidden dimension
+  agent_emb_dim: 128                # agent embedding dimension
+  rollout_horizon: 128              # PPO update horizon
+  critic_time_chunk: 32             # critic temporal chunk size
+  max_comp_edges_per_uav: 4         # maximum sparse UAV–task competition edges per UAV
+  max_coll_edges_per_uav: 4         # maximum sparse UAV–UAV collaboration edges per UAV
+  actor_lr: 0.0002                  # actor learning rate
+  critic_lr: 0.0002                 # critic learning rate
+  gamma: 0.99                       # discount factor
+  lmbda: 0.95                       # GAE lambda
+  eps_clip: 0.2                     # initial PPO clip epsilon
+  eps_clip_final: 0.12              # final PPO clip epsilon
+  entropy_coef: 0.003               # initial entropy coefficient
+  entropy_coef_final: 0.0015        # final entropy coefficient
+  schedule_warmup_ratio: 0.3        # warmup ratio for clip/entropy schedules
+  grad_clip_norm: 10.0              # gradient clipping norm
+  popart_beta: 0.99999              # PopArt running-statistic coefficient
+  popart_epsilon: 1.0e-5            # PopArt numerical stability term
+  sync_large_uav_threshold: 50      # UAV-count threshold for the large-fleet sync policy
+  model_sync_interval_large: 2      # worker sync interval when UAV count is large
+  model_sync_interval_small: 1      # worker sync interval when UAV count is small
+  model_sync_switch_ratio: 0.6      # training-progress ratio for switching sync frequency
+  numerics:
+    eps_avoid_zero: 1.0e-8          # lower bound to avoid division by zero / log(0)
+    softmax_mask_neg: -1.0e9        # masked logit value for softmax / top-k
+    masked_dist_large: 1.0e9        # large surrogate distance for masked neighbors
+
+log:
+  base_dir: "./results"             # root directory for runs
+  save_interval: 50                 # checkpoint interval (episodes)

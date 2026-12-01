@@ -1,0 +1,13 @@
+PyYAML>=6.0
+numpy>=1.22
+tqdm>=4.66
+matplotlib>=3.7
+gymnasium>=1.0
+pettingzoo>=1.24
+mpe2>=0.0.1
+pygame>=2.5
+imageio>=2.31
+
+# Tested: Python 3.10 + torch 2.9.0+cu126
+#   pip install torch==2.9.0 --index-url https://download.pytorch.org/whl/cu126
+# Other CUDA / CPU builds: https://pytorch.org/get-started/locally/

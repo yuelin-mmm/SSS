@@ -1,0 +1,2 @@
+scale,seed,samples,episode_reward_mean,episode_reward_std,completion_rate_mean,completion_rate_std,episode_length_mean,episode_length_std,episode_infer_time_s_mean,episode_infer_time_s_std,episode_wall_time_s_mean,episode_wall_time_s_std,infer_time_per_step_ms_mean,infer_time_per_step_ms_std
+scale1,12,100,119.5054,13.1667,83.1400,5.7367,211.0600,8.8658,0.3465,0.0512,0.4589,0.0597,1.6407,0.2257
